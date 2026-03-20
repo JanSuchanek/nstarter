@@ -1,0 +1,60 @@
+application:
+	mapping:
+		*: App\Presentation\*\**Presenter
+	scanDirs: false
+
+session:
+	autoStart: smart
+
+extensions:
+	nettrine.dbal: Nettrine\DBAL\DI\DbalExtension
+	nettrine.orm: Nettrine\ORM\DI\OrmExtension
+	nettrine.orm.attributes: Nettrine\ORM\DI\OrmAttributesExtension
+	nettrine.migrations: Nettrine\Migrations\DI\MigrationsExtension
+	translation: Contributte\Translation\DI\TranslationExtension
+	nadminAuth: NAdminAuth\DI\NAdminAuthExtension
+	nadminLayout: NAdminLayout\DI\NAdminLayoutExtension
+	notify: NNotify\DI\NNotifyExtension
+
+nettrine.dbal:
+	connection:
+		driver: pdo_pgsql
+
+nettrine.orm:
+	entityManagerDecoratorClass: Nettrine\ORM\EntityManagerDecorator
+
+nettrine.orm.attributes:
+	mapping:
+		App\Entity: %appDir%/Entity
+
+nettrine.migrations:
+	directory: %appDir%/../db/Migrations
+	namespace: App\Migrations
+
+nadminAuth:
+	userEntity: App\Entity\User
+	roleEntity: App\Entity\Role
+
+nadminLayout:
+	title: My Admin Panel
+	brand:
+		icon: bi-rocket-takeoff
+		name: NStarter
+	menu:
+		- { section: Main }
+		- { label: Dashboard, icon: bi-grid-1x2-fill, link: ":Admin:Dashboard:default" }
+		- { section: Settings }
+		- { label: Users, icon: bi-people, link: ":Admin:Dashboard:default" }
+	locales:
+		- { code: cs, flag: "🇨🇿", label: Česky }
+		- { code: en, flag: "🇬🇧", label: English }
+
+translation:
+	locales:
+		default: cs_CZ
+		whitelist: [cs_CZ, en_US]
+		fallback: [cs_CZ]
+	dirs:
+		- %appDir%/../lang
+	localeResolvers:
+		- Contributte\Translation\LocalesResolvers\Session

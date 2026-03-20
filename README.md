@@ -1,93 +1,59 @@
-# NStarter — Nette Admin Starter Kit
+# NStarter
 
-Quick start for new Nette admin projects with full authentication, layout, and tools.
-
-## Features
-
-- 🔐 **Auth** — User login, roles & permissions (nadmin-auth)
-- 🎨 **Admin Layout** — Configurable sidebar, topbar, responsive (nadmin-layout)
-- 📝 **Audit Log** — Entity change tracking (naudit)
-- 🔔 **Toast Notifications** — Animated flash messages (nnotify)
-- 🔍 **SEO Manager** — Meta tags, JSON-LD, sitemap (nseo)
-- 📥 **Data Import** — CSV/XML pipeline (nimport)
-- 📎 **Attachments** — File uploads (nattachments)
-- ⌨️ **Shortcodes** — `[prefix:args]` parser (nshortcode)
+Nette Admin Starter Kit — full admin panel with authentication, dynamic sidebar, and tools. **One command to get a working admin.**
 
 ## Quick Start
 
 ```bash
 composer create-project jansuchanek/nstarter my-admin
 cd my-admin
-cp .env.example .env
-docker compose up -d
-php bin/console migrations:migrate
+cp config/local.neon.dist config/local.neon
+# Edit config/local.neon with your DB credentials
+php vendor/bin/doctrine-migrations migrate
+# Visit /admin → login: admin@admin.cz / admin123
 ```
 
-## Project Structure
+## What's Included
 
-```
-app/
-├── Entity/
-│   ├── User.php          # implements AdminUserInterface
-│   ├── Role.php          # implements AdminRoleInterface
-│   └── RolePermission.php # implements AdminPermissionInterface
-├── Model/
-│   └── UserAuthenticator.php
-├── Presentation/
-│   └── Admin/
-│       ├── BasePresenter.php
-│       ├── DashboardPresenter.php
-│       ├── SignPresenter.php
-│       └── templates/
-│           └── @layout.latte
-config/
-├── common.neon           # all extensions registered
-├── services.neon
-└── local.neon.example
-db/
-└── Migrations/
-    ├── Version_CreateUsers.php
-    ├── Version_CreateRoles.php
-    └── Version_CreateAuditLog.php
-```
+### Entities
+- `User` — implements `AdminUserInterface` (email, password, role, locale)
+- `Role` — implements `AdminRoleInterface` (name, slug, permissions)
+- `RolePermission` — implements `AdminPermissionInterface` (resource + privilege)
 
-## NEON Configuration
+### Presenters
+- `BasePresenter` — auth check, layout config, toast notifications
+- `DashboardPresenter` — landing page
+- `SignPresenter` — login/logout with form
 
-```neon
-extensions:
-    nadminAuth: NAdminAuth\DI\NAdminAuthExtension
-    nadminLayout: NAdminLayout\DI\NAdminLayoutExtension
-    audit: NAudit\DI\NAuditExtension
-    notify: NNotify\DI\NNotifyExtension
-    seo: NSeo\DI\NSeoExtension
+### Config
+- `common.neon` — all extensions pre-configured (Doctrine, nadmin-auth, nadmin-layout, nnotify, translation)
+- `local.neon.dist` — database connection template
+- Dynamic sidebar from NEON config
+- Locale switcher (CS/EN by default)
 
-nadminAuth:
-    userEntity: App\Entity\User
-    roleEntity: App\Entity\Role
+### Stack
+- Bootstrap 5 + Bootstrap Icons
+- Doctrine ORM + Migrations (PostgreSQL)
+- Nette Security with role-based ACL
+- Toast notifications (NNotify)
 
-nadminLayout:
-    title: My Admin
-    brand: { icon: bi-shop, name: MyApp }
-    menu:
-        - { section: Navigation }
-        - { label: Dashboard, icon: bi-grid, link: ":Admin:Dashboard:default" }
-    locales:
-        - { code: cs, flag: "🇨🇿", label: Česky }
-        - { code: en, flag: "🇬🇧", label: English }
-```
+## Bundled Libraries
 
-## Libraries
-
-| Package | Description |
-|---------|------------|
-| [nadmin-auth](https://github.com/JanSuchanek/nadmin-auth) | Admin users, roles, permissions |
-| [nadmin-layout](https://github.com/JanSuchanek/nadmin-layout) | Configurable admin layout shell |
-| [naudit](https://github.com/JanSuchanek/naudit) | Doctrine entity audit log |
+| Library | Purpose |
+|---------|---------|
+| [nadmin-auth](https://github.com/JanSuchanek/nadmin-auth) | Authentication + authorization |
+| [nadmin-layout](https://github.com/JanSuchanek/nadmin-layout) | Configurable sidebar + branding |
 | [nnotify](https://github.com/JanSuchanek/nnotify) | Toast notifications |
-| [nseo](https://github.com/JanSuchanek/nseo) | SEO meta tags & JSON-LD |
+| [nseo](https://github.com/JanSuchanek/nseo) | SEO meta tags + JSON-LD |
+| [naudit](https://github.com/JanSuchanek/naudit) | Entity audit log |
 | [nimport](https://github.com/JanSuchanek/nimport) | Data import pipeline |
 | [nattachments](https://github.com/JanSuchanek/nattachments) | File attachments |
 | [nshortcode](https://github.com/JanSuchanek/nshortcode) | Shortcode parser |
+
+## Default Login
+
+- **Email:** admin@admin.cz
+- **Password:** admin123
 
 ## License
 

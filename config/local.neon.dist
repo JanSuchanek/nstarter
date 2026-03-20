@@ -1,0 +1,6 @@
+nettrine.dbal:
+	connection:
+		host: localhost
+		dbname: nstarter
+		user: postgres
+		password: secret
